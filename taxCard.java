@@ -1,6 +1,6 @@
 import java.util.HashMap;
 
-class taxCard extends card{
+class taxCard {
 
     static HashMap<String, taxCard> taxCards = new HashMap<>();
 

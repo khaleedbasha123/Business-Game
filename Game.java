@@ -78,11 +78,11 @@ class Game{
         if(Bank.cards.contains(c)){
             System.out.println("your current Bank Balance: " + x.bankBalance);
             System.out.println("\nBuy Card? Type 'Yes' or 'No'");
-            String s = sc.nextLine();
+            String s = sc.next();
 
             if(s.equalsIgnoreCase("yes")){
                 x.buyCard(c);
-                // System.out.println("Card Bought Successfully!!");
+                return;
             }
             else{
                 System.out.println("well, you chose not to buy!!");
@@ -94,8 +94,21 @@ class Game{
             System.out.println("You have to pay rent to " + y.name);
             card type = Board.getCardType(c);
             System.out.println("Rent of " + c + " is " + type.rentSite);
+            if(y.bankBalance >= type.rentSite){
+                System.out.println("you have enough money to pay rent, so must pay rent or quit");
+                System.out.println("Enter 1 to pay or press any key to Exit: ");
+
+                if(sc.next().equals("1")){
+                    x.bankBalance -= type.rentSite;
+                    y.bankBalance += type.rentSite;
+                }
+                else{
+                    eliminate(x);
+                    return;
+                }
+            }
         }
-        // System.out.println("your current balance: " + x.bankBalance + " rupees");
+        System.out.println("your current balance: " + x.bankBalance + " rupees");
     }
 
     static player whoHasCard(String c){
@@ -113,6 +126,7 @@ class Game{
         players.remove(x.name);
         eliminated.add(x);
         nPlayers = players.size();
+        System.out.println("hey, " + x.name + " you have been eliminated");
     }
 
     public static void main(String[] args) {

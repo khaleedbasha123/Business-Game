@@ -63,7 +63,7 @@ class player {
 	        this.addCard(card);
         }
         else{
-            System.out.println("\n Sorry cant Buy Card Right Now!! Not Enough Balance");
+            System.out.println("\nSorry cant Buy Card Right Now!! Not Enough Balance");
         }
         this.balance();
     }
@@ -169,30 +169,4 @@ class player {
     void balance(){
         System.out.println("Your Current Balance: " + this.bankBalance);
     }
-
-    // public static void main(String[] args){
-    //     player p = new player("Khaleed", 15000);
-	
-	//     p.buyCard("delhi");
-    //     System.out.println("redCards: " + p.redCards);
-    //     System.out.println("yellowCards: " + p.yellowCards);
-    //     System.out.println("blueCards: " + p.blueCards);
-    //     System.out.println("greenCards: " + p.greenCards);
-
-    //     p.buyCard("shimla");
-
-	//     System.out.println(Bank.cards);
-    //     System.out.println(p.has);
-
-	//     p.sellCard("delhi");
-
-    //     System.out.println();
-    //     System.out.println("redCards: " + p.redCards);
-    //     System.out.println("yellowCards: " + p.yellowCards);
-    //     System.out.println("blueCards: " + p.blueCards);
-    //     System.out.println("greenCards: " + p.greenCards);
-
-    //     System.out.println(Bank.cards);
-    //     System.out.println(p.has);
-    // }
 }
